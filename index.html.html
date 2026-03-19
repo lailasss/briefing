@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing de Marca — Diagnóstico de Expansão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-dark: #0F6E56;
+    --ink: #1a1a18;
+    --ink-soft: #3d3d38;
+    --muted: #7a7a72;
+    --border: #e2e0d8;
+    --bg: #faf9f6;
+    --white: #ffffff;
+    --radius: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Mulish', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    padding: 4rem 2rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 120%, #1D9E7522 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Mulish', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1.25rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 300;
+    color: #f5f4f0;
+    line-height: 1.12;
+    margin-bottom: 1.25rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--green);
+  }
+  .hero-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: #9c9c94;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .progress-label { font-size: 12px; color: var(--muted); white-space: nowrap; min-width: 80px; }
+  .progress-bar-bg {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-pct { font-size: 12px; font-weight: 600; color: var(--green); min-width: 32px; text-align: right; }
+
+  /* FORM LAYOUT */
+  .form-outer {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* BLOCKS */
+  .block {
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+  .block:nth-child(1) { animation-delay: 0.05s; }
+  .block:nth-child(2) { animation-delay: 0.1s; }
+  .block:nth-child(3) { animation-delay: 0.15s; }
+  .block:nth-child(4) { animation-delay: 0.2s; }
+  .block:nth-child(5) { animation-delay: 0.25s; }
+  .block:nth-child(6) { animation-delay: 0.3s; }
+  .block:nth-child(7) { animation-delay: 0.35s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: none; }
+  }
+
+  .block-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .block-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .block-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .block-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 300;
+  }
+
+  /* FIELDS */
+  .field { margin-bottom: 1.5rem; }
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+  }
+  .field-hint {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  textarea, input[type="text"], input[type="email"], select {
+    width: 100%;
+    font-family: 'Mulish', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.7rem 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    resize: vertical;
+  }
+  textarea:focus, input[type="text"]:focus, input[type="email"]:focus, select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #1D9E7518;
+  }
+  textarea { min-height: 90px; }
+  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7a72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 2rem; cursor: pointer; }
+
+  /* RADIO GROUP */
+  .radio-group { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-soft);
+  }
+  .radio-item:hover { border-color: var(--green); background: var(--green-light); }
+  .radio-item input[type="radio"] { accent-color: var(--green); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+  .radio-item.selected { border-color: var(--green); background: var(--green-light); color: var(--green-dark); }
+
+  /* CHECKBOX GROUP */
+  .check-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.4rem 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .check-item:hover { border-color: var(--green); }
+  .check-item input[type="checkbox"] { accent-color: var(--green); width: 14px; height: 14px; cursor: pointer; }
+  .check-item.selected { border-color: var(--green); background: var(--green-light); color: var(--green-dark); font-weight: 500; }
+
+  /* DIVIDER */
+  .section-divider { border: none; border-top: 1px dashed var(--border); margin: 2.5rem 0; }
+
+  /* SUBMIT */
+  .submit-zone {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .submit-note { font-size: 13px; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.6; font-weight: 300; }
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink);
+    color: #f5f4f0;
+    font-family: 'Mulish', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 2.5rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-submit:hover { background: var(--green-dark); }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit svg { width: 16px; height: 16px; }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .success-sub { font-size: 14px; color: var(--muted); font-weight: 300; line-height: 1.7; max-width: 380px; margin: 0 auto; }
+
+  /* REQUIRED STAR */
+  .req { color: var(--green); margin-left: 2px; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+    .form-outer { padding: 2rem 1rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">Diagnóstico de Marca</p>
+  <h1 class="hero-title">Vamos entender<br>a sua <em>marca</em></h1>
+  <p class="hero-sub">Antes de qualquer proposta, queremos ouvir você. Responda com calma — não existe resposta errada.</p>
+</div>
+
+<div class="progress-wrap">
+  <span class="progress-label" id="prog-label">0 de 18</span>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-bar"></div></div>
+  <span class="progress-pct" id="prog-pct">0%</span>
+</div>
+
+<div class="form-outer">
+  <form id="briefing-form">
+    <input type="hidden" name="access_key" value="fbf31861-038a-4d5c-84aa-e306ac6803b7">
+    <input type="hidden" name="subject" value="Novo Briefing de Marca recebido">
+    <input type="hidden" name="from_name" value="Formulário de Branding">
+    <input type="hidden" name="redirect" value="false">
+
+    <!-- IDENTIFICAÇÃO -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-num">→</div>
+        <div>
+          <div class="block-title">Sobre você</div>
+          <div class="block-desc">Para começarmos a conversa</div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">Nome completo <span class="req">*</span></label>
+        <input type="text" name="nome" placeholder="Como prefere ser chamado?" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Empresa <span class="req">*</span></label>
+        <input type="text" name="empresa" placeholder="Nome da empresa" required>
+      </div>
+      <div class="field">
+        <label class="field-label">E-mail <span class="req">*</span></label>
+        <input type="email" name="email" placeholder="seu@email.com" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Cargo / papel na empresa</label>
+        <input type="text" name="cargo" placeholder="Ex: CEO, sócio, diretora de marketing…">
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- BLOCO 1 -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-num">1</div>
+        <div>
+          <div class="block-title">Contexto do negócio</div>
+          <div class="block-desc">Entender o tamanho e a direção da expansão</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Qual é o plano de expansão? <span class="req">*</span></label>
+        <span class="field-hint">Novos mercados, novos produtos, novo público, internacionalização… conte com suas palavras.</span>
+        <textarea name="plano_expansao" placeholder="Descreva o que está planejado…" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Em quanto tempo essa expansão deve acontecer?</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="prazo_expansao" value="menos_6m"> Menos de 6 meses</label>
+          <label class="radio-item"><input type="radio" name="prazo_expansao" value="6_12m"> Entre 6 meses e 1 ano</label>
+          <label class="radio-item"><input type="radio" name="prazo_expansao" value="1_2a"> Entre 1 e 2 anos</label>
+          <label class="radio-item"><input type="radio" name="prazo_expansao" value="mais_2a"> Mais de 2 anos / sem prazo definido</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">O core business vai mudar? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="core_muda" value="sim_muda"> Sim, o foco do negócio vai mudar</label>
+          <label class="radio-item"><input type="radio" name="core_muda" value="paralelo"> Não — novo e atual vão coexistir</label>
+          <label class="radio-item"><input type="radio" name="core_muda" value="incerto"> Ainda não está claro</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Com a expansão, sua marca precisará competir com novos concorrentes?</label>
+        <span class="field-hint">Se sim, cite alguns — ou descreva o perfil deles.</span>
+        <textarea name="concorrentes" placeholder="Ex: empresas maiores, internacionais, marcas com mais reconhecimento…"></textarea>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- BLOCO 2 -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-num">2</div>
+        <div>
+          <div class="block-title">Percepção da marca</div>
+          <div class="block-desc">O que ela comunica hoje — e o que deveria comunicar</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Como você descreveria a personalidade da sua marca hoje? <span class="req">*</span></label>
+        <textarea name="personalidade_hoje" placeholder="Ex: séria, acessível, técnica, artesanal, inovadora…" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">E como você gostaria que ela fosse percebida daqui a 3 anos?</label>
+        <textarea name="personalidade_futuro" placeholder="Pode ser diferente do que é hoje — seja honesto."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Sua identidade visual atual ainda representa quem vocês são? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="identidade_atual" value="sim_representa"> Sim, representa bem</label>
+          <label class="radio-item"><input type="radio" name="identidade_atual" value="parcialmente"> Parcialmente — algumas coisas sim, outras não</label>
+          <label class="radio-item"><input type="radio" name="identidade_atual" value="nao"> Não — ficou para trás</label>
+          <label class="radio-item"><input type="radio" name="identidade_atual" value="nunca_representou"> Nunca representou bem</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Existe algum elemento da identidade atual que é inegociável?</label>
+        <span class="field-hint">Algo que não pode ser perdido, nem que tudo mude.</span>
+        <textarea name="inegociavel" placeholder="Ex: o nome, uma cor específica, o símbolo, o slogan…"></textarea>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- BLOCO 3 -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-num">3</div>
+        <div>
+          <div class="block-title">Relação com o público</div>
+          <div class="block-desc">Quem está do outro lado — e como isso vai mudar</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Quem é o seu cliente hoje? <span class="req">*</span></label>
+        <textarea name="cliente_hoje" placeholder="Descreva o perfil: faixa etária, segmento, comportamento, contexto de compra…" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Com a expansão, o perfil de cliente vai mudar?</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="cliente_muda" value="substitui"> Sim — o novo público substituirá o atual</label>
+          <label class="radio-item"><input type="radio" name="cliente_muda" value="coexiste"> Sim — mas os dois perfis vão conviver</label>
+          <label class="radio-item"><input type="radio" name="cliente_muda" value="mesmo"> Não — é o mesmo público, em maior escala</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Existe risco de afastar os clientes atuais se a marca mudar muito?</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="risco_clientes" value="sim_preocupa"> Sim, é uma preocupação real</label>
+          <label class="radio-item"><input type="radio" name="risco_clientes" value="talvez"> Talvez — não tenho certeza</label>
+          <label class="radio-item"><input type="radio" name="risco_clientes" value="nao_risco"> Não — a lealdade é à entrega, não à marca</label>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- BLOCO 4 -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-num">4</div>
+        <div>
+          <div class="block-title">Histórico e capital de marca</div>
+          <div class="block-desc">O que já foi construído e vale proteger</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Há quanto tempo a marca existe com a identidade atual?</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="tempo_marca" value="menos_2a"> Menos de 2 anos</label>
+          <label class="radio-item"><input type="radio" name="tempo_marca" value="2_5a"> Entre 2 e 5 anos</label>
+          <label class="radio-item"><input type="radio" name="tempo_marca" value="5_10a"> Entre 5 e 10 anos</label>
+          <label class="radio-item"><input type="radio" name="tempo_marca" value="mais_10a"> Mais de 10 anos</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Já houve alguma tentativa anterior de rebranding ou atualização?</label>
+        <span class="field-hint">Se sim, o que funcionou — e o que não funcionou?</span>
+        <textarea name="historico_rebranding" placeholder="Pode deixar em branco se nunca houve…"></textarea>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- BLOCO 5 -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-num">5</div>
+        <div>
+          <div class="block-title">Aplicações e touchpoints</div>
+          <div class="block-desc">Onde a marca vive — e o impacto prático de mudar</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Em quais canais a marca está presente hoje?</label>
+        <span class="field-hint">Selecione todos que se aplicam.</span>
+        <div class="check-group" id="canais-group">
+          <label class="check-item"><input type="checkbox" name="canais" value="site"> Site</label>
+          <label class="check-item"><input type="checkbox" name="canais" value="instagram"> Instagram</label>
+          <label class="check-item"><input type="checkbox" name="canais" value="linkedin"> LinkedIn</label>
+          <label class="check-item"><input type="checkbox" name="canais" value="youtube"> YouTube</label>
+          <label class="check-item"><input type="checkbox" name="canais" value="loja_fisica"> Loja física</label>
+          <label class="check-item"><input type="checkbox" name="canais" value="embalagens"> Embalagens</label>
+          <label class="check-item"><input type="checkbox" name="canais" value="uniformes"> Uniformes / frota</label>
+          <label class="check-item"><input type="checkbox" name="canais" value="eventos"> Eventos / feiras</label>
+          <label class="check-item"><input type="checkbox" name="canais" value="app"> Aplicativo</label>
+          <label class="check-item"><input type="checkbox" name="canais" value="ecommerce"> E-commerce</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Existem contratos, parceiros ou materiais que complicariam uma mudança total agora?</label>
+        <textarea name="restricoes" placeholder="Ex: parceria com fornecedor que usa nossa logo, embalagens com estoque grande, contrato de patrocínio…"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Com a expansão, quais novos touchpoints surgirão?</label>
+        <textarea name="novos_touchpoints" placeholder="Ex: app, e-commerce, ponto de venda internacional, nova linha de produtos…"></textarea>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- BLOCO 6 -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-num">6</div>
+        <div>
+          <div class="block-title">Visão e expectativas</div>
+          <div class="block-desc">Alinhamento interno e critérios de sucesso</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Internamente, há consenso sobre a necessidade de mudança? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="consenso_interno" value="sim_todos"> Sim — todos estão alinhados</label>
+          <label class="radio-item"><input type="radio" name="consenso_interno" value="maioria"> Maioria sim, mas há resistências</label>
+          <label class="radio-item"><input type="radio" name="consenso_interno" value="dividido"> Está dividido</label>
+          <label class="radio-item"><input type="radio" name="consenso_interno" value="so_eu"> Só eu acredito nisso por enquanto</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">O que seria um projeto de marca bem-sucedido para você? <span class="req">*</span></label>
+        <textarea name="sucesso" placeholder="Como você saberia que deu certo? O que precisaria ter mudado?" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Qual é o prazo ideal para o projeto?</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="prazo_projeto" value="urgente"> Urgente — preciso em até 2 meses</label>
+          <label class="radio-item"><input type="radio" name="prazo_projeto" value="3_6m"> Entre 3 e 6 meses</label>
+          <label class="radio-item"><input type="radio" name="prazo_projeto" value="6_12m"> Entre 6 meses e 1 ano</label>
+          <label class="radio-item"><input type="radio" name="prazo_projeto" value="flexivel"> Flexível — sem data definida</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Quem toma as decisões finais nesse projeto?</label>
+        <span class="field-hint">Quem assina a aprovação — e quem precisa ser consultado antes?</span>
+        <textarea name="decisores" placeholder="Ex: eu (CEO) + aprovação do sócio / diretoria / conselho…"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Algo mais que queira compartilhar?</label>
+        <span class="field-hint">Contexto extra, preocupações, referências de marcas que admira…</span>
+        <textarea name="extra" placeholder="Espaço livre…" style="min-height: 110px;"></textarea>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-zone block">
+      <p class="submit-note">Suas respostas serão usadas exclusivamente para preparar o diagnóstico da sua marca.<br>Entraremos em contato em até 2 dias úteis.</p>
+      <button type="submit" class="btn-submit">
+        Enviar briefing
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8h10M9 4l4 4-4 4"/>
+        </svg>
+      </button>
+    </div>
+
+  </form>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success">
+    <div class="success-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 13l4 4L19 7"/>
+      </svg>
+    </div>
+    <h2 class="success-title">Briefing recebido!</h2>
+    <p class="success-sub">Obrigado por compartilhar. Vamos analisar suas respostas com cuidado e entrar em contato em breve para conversarmos sobre os próximos passos.</p>
+  </div>
+</div>
+
+<script>
+  const TOTAL = 18;
+
+  function countFilled() {
+    const form = document.getElementById('briefing-form');
+    let filled = 0;
+    const texts = form.querySelectorAll('textarea, input[type="text"], input[type="email"]');
+    texts.forEach(el => { if (el.value.trim()) filled++; });
+    const radioNames = [...new Set([...form.querySelectorAll('input[type="radio"]')].map(r => r.name))];
+    radioNames.forEach(name => { if (form.querySelector(`input[name="${name}"]:checked`)) filled++; });
+    const checkNames = [...new Set([...form.querySelectorAll('input[type="checkbox"]')].map(c => c.name))];
+    checkNames.forEach(name => { if (form.querySelector(`input[name="${name}"]:checked`)) filled++; });
+    return Math.min(filled, TOTAL);
+  }
+
+  function updateProgress() {
+    const n = countFilled();
+    const pct = Math.round((n / TOTAL) * 100);
+    document.getElementById('prog-label').textContent = `${n} de ${TOTAL}`;
+    document.getElementById('prog-bar').style.width = pct + '%';
+    document.getElementById('prog-pct').textContent = pct + '%';
+  }
+
+  document.getElementById('briefing-form').addEventListener('input', updateProgress);
+  document.getElementById('briefing-form').addEventListener('change', () => {
+    updateProgress();
+    document.querySelectorAll('.radio-item').forEach(item => {
+      const radio = item.querySelector('input[type="radio"]');
+      item.classList.toggle('selected', radio && radio.checked);
+    });
+    document.querySelectorAll('.check-item').forEach(item => {
+      const cb = item.querySelector('input[type="checkbox"]');
+      item.classList.toggle('selected', cb && cb.checked);
+    });
+  });
+
+  document.getElementById('briefing-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.btn-submit');
+    btn.textContent = 'Enviando…';
+    btn.disabled = true;
+
+    const data = new FormData(this);
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        this.style.display = 'none';
+        document.getElementById('success').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        btn.textContent = 'Erro ao enviar. Tente novamente.';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Erro de conexão. Tente novamente.';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
